@@ -1,0 +1,449 @@
+/* =============================================
+   AXIS STUDIO — Global Styles
+   ============================================= */
+
+:root {
+  --bg: #121213;
+  --bg-deep: #0a0a0b;
+  --accent: #A8A9AD;
+  --accent-dim: #6a6b6e;
+  --white: #FFFFFF;
+  --white-dim: rgba(255,255,255,0.55);
+  --white-faint: rgba(255,255,255,0.12);
+  --line: rgba(168,169,173,0.18);
+  --font-display: 'Montserrat', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+  --perspective: 1200px;
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-med: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* =============================================
+   TYPOGRAPHY SCALE
+   ============================================= */
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 100;
+  font-size: clamp(2rem, 5vw, 5.5rem);
+  letter-spacing: 0.18em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(1.4rem, 3vw, 3rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.body-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--white-dim);
+  letter-spacing: 0.04em;
+}
+
+/* =============================================
+   LAYOUT UTILITIES
+   ============================================= */
+
+.section {
+  position: relative;
+  padding: 8rem 0;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.container--wide {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* =============================================
+   GRID LINES (decorative)
+   ============================================= */
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grid-lines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.4;
+}
+
+/* =============================================
+   SCROLL FADE IN
+   ============================================= */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px) translateZ(-60px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0) translateZ(0);
+}
+
+/* =============================================
+   DIVIDER LINE
+   ============================================= */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin: 0;
+}
+
+/* =============================================
+   BUTTON
+   ============================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(168,169,173,0.4);
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease, border-color 0.4s ease;
+  text-decoration: none;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+
+.btn-primary:hover::before {
+  transform: translateX(0);
+}
+
+.btn-primary:hover {
+  color: var(--bg);
+}
+
+.btn-primary .btn-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+/* =============================================
+   SECTION EYEBROW
+   ============================================= */
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* =============================================
+   HOVER EFFECTS — LINKS & NAV
+   ============================================= */
+
+/* Inline links */
+a {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+a:not(.btn-primary):not([class])::after,
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a:not(.btn-primary):not([class]):hover::after,
+.nav-link:hover::after {
+  width: 100%;
+}
+
+a:not(.btn-primary):hover {
+  color: var(--accent);
+}
+
+/* Nav links specifically */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--white) !important;
+  letter-spacing: 0.32em;
+}
+
+/* Tabs */
+button {
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Ghost / outline button variant */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  position: relative;
+  text-decoration: none;
+}
+
+.btn-ghost::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ghost:hover::after {
+  width: 100%;
+}
+
+.btn-ghost:hover {
+  color: var(--white);
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+}
+
+/* =============================================
+   SELECTION
+   ============================================= */
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* =============================================
+   RESPONSIVE — MOBILE
+   ============================================= */
+
+@media (max-width: 900px) {
+  .container,
+  .container--wide {
+    padding: 0 1.5rem;
+  }
+
+  /* Navbar: hide desktop links, show burger */
+  nav .links {
+    display: none !important;
+  }
+  nav .burger {
+    display: flex !important;
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Compare Slider: single column */
+  .compare-tabs {
+    flex-wrap: wrap;
+  }
+
+  /* Material Matrix: 1 col on very small */
+  .material-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer grid: stack */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Contact split: stack */
+  .contact-split {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .container,
+  .container--wide {
+    padding: 0 1.25rem;
+  }
+
+  .display-xl {
+    font-size: clamp(1.6rem, 8vw, 3rem);
+  }
+
+  .display-lg {
+    font-size: clamp(1.2rem, 6vw, 2rem);
+  }
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* =============================================
+   PLACEHOLDER IMAGE FALLBACKS
+   ============================================= */
+
+.img-placeholder {
+  background: linear-gradient(135deg, #1a1a1c 0%, #111213 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-placeholder::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(168,169,173,0.2);
+  border-radius: 50%;
+}

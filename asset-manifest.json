@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/axis-studio/static/css/main.d7529f62.css",
+    "main.js": "/axis-studio/static/js/main.6798c11a.js",
+    "index.html": "/axis-studio/index.html",
+    "main.d7529f62.css.map": "/axis-studio/static/css/main.d7529f62.css.map",
+    "main.6798c11a.js.map": "/axis-studio/static/js/main.6798c11a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.d7529f62.css",
+    "static/js/main.6798c11a.js"
+  ]
+}
